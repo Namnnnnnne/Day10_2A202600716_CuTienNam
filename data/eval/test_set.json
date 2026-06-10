@@ -1,0 +1,218 @@
+[
+  {
+    "id": "q_10.21203/rs.3.rs-9882260/v1_summary",
+    "question_type": "summary",
+    "question": "What is the summary of the paper 'Operationalizing Reliability Gaps in Large Language Models: A Semi-Systematic Evidence Map of Reasoning, Factuality, Evaluation, and Retrieval-Augmented Generation'?",
+    "ground_truth": "Abstract Large language models (LLMs) increasingly support reasoning, question answering, decision support, and retrieval-augmented knowledge work.",
+    "ground_truth_doc_ids": [
+      "10.21203/rs.3.rs-9882260/v1"
+    ]
+  },
+  {
+    "id": "q_10.21203/rs.3.rs-9882260/v1_authors",
+    "question_type": "authors",
+    "question": "Who authored the paper 'Operationalizing Reliability Gaps in Large Language Models: A Semi-Systematic Evidence Map of Reasoning, Factuality, Evaluation, and Retrieval-Augmented Generation'?",
+    "ground_truth": "Kushal Budha, Nikesh Lagun",
+    "ground_truth_doc_ids": [
+      "10.21203/rs.3.rs-9882260/v1"
+    ]
+  },
+  {
+    "id": "q_10.21203/rs.3.rs-9882260/v1_date",
+    "question_type": "date",
+    "question": "What is the publication date of the paper 'Operationalizing Reliability Gaps in Large Language Models: A Semi-Systematic Evidence Map of Reasoning, Factuality, Evaluation, and Retrieval-Augmented Generation'?",
+    "ground_truth": "2026-06-02",
+    "ground_truth_doc_ids": [
+      "10.21203/rs.3.rs-9882260/v1"
+    ]
+  },
+  {
+    "id": "q_10.21203/rs.3.rs-9882260/v1_categories",
+    "question_type": "categories",
+    "question": "What categories does the paper 'Operationalizing Reliability Gaps in Large Language Models: A Semi-Systematic Evidence Map of Reasoning, Factuality, Evaluation, and Retrieval-Augmented Generation' belong to?",
+    "ground_truth": "",
+    "ground_truth_doc_ids": [
+      "10.21203/rs.3.rs-9882260/v1"
+    ]
+  },
+  {
+    "id": "q_10.2139/ssrn.6761739_summary",
+    "question_type": "summary",
+    "question": "What is the summary of the paper 'AI-Powered Smart Advisory System for Precision Agriculture Using Large Language Models and Retrieval-Augmented Generation'?",
+    "ground_truth": "An AI-powered smart advisory system for Precision Agriculture leveraging Large Language Models and Retrieval-Augmented Generation is presented in this paper.",
+    "ground_truth_doc_ids": [
+      "10.2139/ssrn.6761739"
+    ]
+  },
+  {
+    "id": "q_10.2139/ssrn.6761739_authors",
+    "question_type": "authors",
+    "question": "Who authored the paper 'AI-Powered Smart Advisory System for Precision Agriculture Using Large Language Models and Retrieval-Augmented Generation'?",
+    "ground_truth": "Jahnavi Bellapukonda",
+    "ground_truth_doc_ids": [
+      "10.2139/ssrn.6761739"
+    ]
+  },
+  {
+    "id": "q_10.2139/ssrn.6761739_date",
+    "question_type": "date",
+    "question": "What is the publication date of the paper 'AI-Powered Smart Advisory System for Precision Agriculture Using Large Language Models and Retrieval-Augmented Generation'?",
+    "ground_truth": "2026-05-20",
+    "ground_truth_doc_ids": [
+      "10.2139/ssrn.6761739"
+    ]
+  },
+  {
+    "id": "q_10.2139/ssrn.6761739_categories",
+    "question_type": "categories",
+    "question": "What categories does the paper 'AI-Powered Smart Advisory System for Precision Agriculture Using Large Language Models and Retrieval-Augmented Generation' belong to?",
+    "ground_truth": "",
+    "ground_truth_doc_ids": [
+      "10.2139/ssrn.6761739"
+    ]
+  },
+  {
+    "id": "q_10.1093/sleep/zsag091.0346_summary",
+    "question_type": "summary",
+    "question": "What is the summary of the paper '0346 Retrieval Augmented Generation Improves Large Language Model Performance in Sleep Medicine'?",
+    "ground_truth": "Abstract Introduction While Large Language Models (LLMs) offer generative capabilities, generic models often lack domain-specific grounding, leading to hallucinations in high-stakes contexts.",
+    "ground_truth_doc_ids": [
+      "10.1093/sleep/zsag091.0346"
+    ]
+  },
+  {
+    "id": "q_10.1093/sleep/zsag091.0346_authors",
+    "question_type": "authors",
+    "question": "Who authored the paper '0346 Retrieval Augmented Generation Improves Large Language Model Performance in Sleep Medicine'?",
+    "ground_truth": "Joseph Cheung, Pengze Li, Anshum Patel, SaiKrishna Vallamchetla, Het Contractor, Hayden Heninger, Cui Tao",
+    "ground_truth_doc_ids": [
+      "10.1093/sleep/zsag091.0346"
+    ]
+  },
+  {
+    "id": "q_10.1093/sleep/zsag091.0346_date",
+    "question_type": "date",
+    "question": "What is the publication date of the paper '0346 Retrieval Augmented Generation Improves Large Language Model Performance in Sleep Medicine'?",
+    "ground_truth": "2026-05-08",
+    "ground_truth_doc_ids": [
+      "10.1093/sleep/zsag091.0346"
+    ]
+  },
+  {
+    "id": "q_10.1093/sleep/zsag091.0346_categories",
+    "question_type": "categories",
+    "question": "What categories does the paper '0346 Retrieval Augmented Generation Improves Large Language Model Performance in Sleep Medicine' belong to?",
+    "ground_truth": "",
+    "ground_truth_doc_ids": [
+      "10.1093/sleep/zsag091.0346"
+    ]
+  },
+  {
+    "id": "q_10.20944/preprints202604.0339.v1_summary",
+    "question_type": "summary",
+    "question": "What is the summary of the paper 'Retrieval-Augmented Large Language Model Agents for Automated Scientific Literature Review Generation'?",
+    "ground_truth": "This study investigates a method that integrates retrieval-augmented mechanisms into large language model agents for scientific literature review generation.",
+    "ground_truth_doc_ids": [
+      "10.20944/preprints202604.0339.v1"
+    ]
+  },
+  {
+    "id": "q_10.20944/preprints202604.0339.v1_authors",
+    "question_type": "authors",
+    "question": "Who authored the paper 'Retrieval-Augmented Large Language Model Agents for Automated Scientific Literature Review Generation'?",
+    "ground_truth": "Ruotong Wang, Nyutian Long, Shunqi Liu, Yuxi Wang, Zhen Qi, Huajun Zhang",
+    "ground_truth_doc_ids": [
+      "10.20944/preprints202604.0339.v1"
+    ]
+  },
+  {
+    "id": "q_10.20944/preprints202604.0339.v1_date",
+    "question_type": "date",
+    "question": "What is the publication date of the paper 'Retrieval-Augmented Large Language Model Agents for Automated Scientific Literature Review Generation'?",
+    "ground_truth": "2026-04-07",
+    "ground_truth_doc_ids": [
+      "10.20944/preprints202604.0339.v1"
+    ]
+  },
+  {
+    "id": "q_10.20944/preprints202604.0339.v1_categories",
+    "question_type": "categories",
+    "question": "What categories does the paper 'Retrieval-Augmented Large Language Model Agents for Automated Scientific Literature Review Generation' belong to?",
+    "ground_truth": "",
+    "ground_truth_doc_ids": [
+      "10.20944/preprints202604.0339.v1"
+    ]
+  },
+  {
+    "id": "q_10.3390/app16052244_summary",
+    "question_type": "summary",
+    "question": "What is the summary of the paper 'Hybrid Retrieval-Augmented Generation: Semantic and Structural Integration for Large Language Model Reasoning'?",
+    "ground_truth": "Recent GraphRAG methods based on knowledge graphs (KGs) primarily rely on either under-reasoning or a structural path-level retriever, which prevents them from jointly capturing fine-grained semantic relevance and explicit multi-hop reasoning paths.",
+    "ground_truth_doc_ids": [
+      "10.3390/app16052244"
+    ]
+  },
+  {
+    "id": "q_10.3390/app16052244_authors",
+    "question_type": "authors",
+    "question": "Who authored the paper 'Hybrid Retrieval-Augmented Generation: Semantic and Structural Integration for Large Language Model Reasoning'?",
+    "ground_truth": "Hyewon Lee, Sungsu Lim",
+    "ground_truth_doc_ids": [
+      "10.3390/app16052244"
+    ]
+  },
+  {
+    "id": "q_10.3390/app16052244_date",
+    "question_type": "date",
+    "question": "What is the publication date of the paper 'Hybrid Retrieval-Augmented Generation: Semantic and Structural Integration for Large Language Model Reasoning'?",
+    "ground_truth": "2026-02-26",
+    "ground_truth_doc_ids": [
+      "10.3390/app16052244"
+    ]
+  },
+  {
+    "id": "q_10.3390/app16052244_categories",
+    "question_type": "categories",
+    "question": "What categories does the paper 'Hybrid Retrieval-Augmented Generation: Semantic and Structural Integration for Large Language Model Reasoning' belong to?",
+    "ground_truth": "",
+    "ground_truth_doc_ids": [
+      "10.3390/app16052244"
+    ]
+  },
+  {
+    "id": "q_10.64898/2026.01.24.26344477_summary",
+    "question_type": "summary",
+    "question": "What is the summary of the paper 'A retrieval-augmented generation large language model framework for accurate dementia identification from electronic health records'?",
+    "ground_truth": "Abstract Objective Accurate and scalable dementia phenotyping from electronic health records (EHRs) is foundational for population-level research, risk prediction, and learning health system interventions.",
+    "ground_truth_doc_ids": [
+      "10.64898/2026.01.24.26344477"
+    ]
+  },
+  {
+    "id": "q_10.64898/2026.01.24.26344477_authors",
+    "question_type": "authors",
+    "question": "Who authored the paper 'A retrieval-augmented generation large language model framework for accurate dementia identification from electronic health records'?",
+    "ground_truth": "Liqin Wang, Baoren Liu, Richard Yang, Ya-Wen Chuang, Hossein Estiri, Shawn Murphy, Li Zhou, Gad A. Marshall",
+    "ground_truth_doc_ids": [
+      "10.64898/2026.01.24.26344477"
+    ]
+  },
+  {
+    "id": "q_10.64898/2026.01.24.26344477_date",
+    "question_type": "date",
+    "question": "What is the publication date of the paper 'A retrieval-augmented generation large language model framework for accurate dementia identification from electronic health records'?",
+    "ground_truth": "2026-01-26",
+    "ground_truth_doc_ids": [
+      "10.64898/2026.01.24.26344477"
+    ]
+  },
+  {
+    "id": "q_10.64898/2026.01.24.26344477_categories",
+    "question_type": "categories",
+    "question": "What categories does the paper 'A retrieval-augmented generation large language model framework for accurate dementia identification from electronic health records' belong to?",
+    "ground_truth": "",
+    "ground_truth_doc_ids": [
+      "10.64898/2026.01.24.26344477"
+    ]
+  }
+]

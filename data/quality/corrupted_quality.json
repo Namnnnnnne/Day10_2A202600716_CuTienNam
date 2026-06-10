@@ -1,0 +1,24 @@
+{
+  "report_name": "corrupted_quality",
+  "timestamp": "2026-06-10T14:23:31.412453",
+  "passed_all": false,
+  "metrics": {
+    "total_rows": 22,
+    "paper_id_nulls": 0,
+    "paper_id_uniques": 20,
+    "title_nulls": 0,
+    "title_empty": 0,
+    "summary_nulls": 0,
+    "summary_too_short": 4,
+    "stale_rows": 2,
+    "duplicated_rows": 2
+  },
+  "checks": {
+    "row_count_ok": true,
+    "paper_id_ok": false,
+    "title_ok": true,
+    "summary_ok": false,
+    "freshness_ok": false,
+    "duplicate_ok": false
+  }
+}

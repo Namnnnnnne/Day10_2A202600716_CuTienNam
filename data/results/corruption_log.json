@@ -1,0 +1,27 @@
+[
+  {
+    "type": "drop_latest_records",
+    "count": 3,
+    "details": "Dropped 3 latest papers: ['10.21203/rs.3.rs-9882260/v1', '10.54254/2753-8818/2026.dl34055', '10.22214/ijraset.2026.82233']"
+  },
+  {
+    "type": "blank_summary",
+    "details": "Set summary to empty for papers: ['10.2139/ssrn.6761739', '10.2139/ssrn.6756498']"
+  },
+  {
+    "type": "inject_noise_summary",
+    "details": "Injected noise into summary for papers: ['10.2139/ssrn.6713979', '10.2139/ssrn.6741395']"
+  },
+  {
+    "type": "truncate_title",
+    "details": "Truncated titles for papers: ['10.1093/sleep/zsag091.0346', '10.55041/isjem07213']"
+  },
+  {
+    "type": "stale_published_date",
+    "details": "Set published date to 2000-01-01 for papers: ['10.32473/flairs.39.1.141782', '10.2139/ssrn.6271858']"
+  },
+  {
+    "type": "add_duplicate_rows",
+    "details": "Duplicated 2 rows from the top: ['10.2139/ssrn.6761739', '10.2139/ssrn.6756498']"
+  }
+]

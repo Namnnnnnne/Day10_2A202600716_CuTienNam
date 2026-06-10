@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Data Pipeline & Observability Dashboard</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-square-poll-vertical logo-icon"></i>
+                <div class="logo-text">
+                    <span class="logo-title">RAG Pipeline</span>
+                    <span class="logo-subtitle">Data Observability</span>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="overview">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Overview Metrics</span>
+                </button>
+                <button class="nav-item" data-tab="flow">
+                    <i class="fa-solid fa-diagram-project"></i>
+                    <span>Pipeline Flow</span>
+                </button>
+                <button class="nav-item" data-tab="observability">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Observability Check</span>
+                </button>
+                <button class="nav-item" data-tab="chat">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>RAG Chat Sandbox</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="provider-info">
+                    <span class="label">LLM Provider</span>
+                    <span class="value" id="current-llm-provider">Custom DeepSeek</span>
+                </div>
+                <div class="provider-info">
+                    <span class="label">Model Name</span>
+                    <span class="value" id="current-llm-model">deepseek-v4-flash</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-title">
+                    <h1 id="tab-title">Overview Metrics</h1>
+                    <p id="tab-subtitle" class="text-secondary">So sánh hiệu năng của RAG Agent qua các pha dữ liệu</p>
+                </div>
+                <div class="status-indicator">
+                    <span class="status-dot green"></span>
+                    <span class="status-text">Pipeline Active</span>
+                </div>
+            </header>
+
+            <!-- Tab: Overview -->
+            <section id="tab-overview" class="tab-content active">
+                <div class="metrics-grid">
+                    <!-- Metric Card 1: Retrieval Hit Rate -->
+                    <div class="metric-card">
+                        <div class="card-header">
+                            <h3>Retrieval Hit Rate</h3>
+                            <i class="fa-solid fa-bullseye text-primary"></i>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="chart-hitrate"></canvas>
+                        </div>
+                        <div class="card-footer">
+                            <span class="desc">Tỷ lệ tìm kiếm chính xác ngữ cảnh. Higher is better.</span>
+                        </div>
+                    </div>
+
+                    <!-- Metric Card 2: Mean Token F1 -->
+                    <div class="metric-card">
+                        <div class="card-header">
+                            <h3>Mean Token F1</h3>
+                            <i class="fa-solid fa-code-compare text-success"></i>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="chart-tokenf1"></canvas>
+                        </div>
+                        <div class="card-footer">
+                            <span class="desc">Chỉ số trùng khớp Token của câu trả lời.</span>
+                        </div>
+                    </div>
+
+                    <!-- Metric Card 3: Judge Accuracy -->
+                    <div class="metric-card">
+                        <div class="card-header">
+                            <h3>LLM Judge Accuracy</h3>
+                            <i class="fa-solid fa-user-check text-warning"></i>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="chart-accuracy"></canvas>
+                        </div>
+                        <div class="card-footer">
+                            <span class="desc">Độ chính xác được chấm bởi LLM Judge.</span>
+                        </div>
+                    </div>
+
+                    <!-- Metric Card 4: Mean Judge Score -->
+                    <div class="metric-card">
+                        <div class="card-header">
+                            <h3>Mean Judge Score</h3>
+                            <i class="fa-solid fa-star text-danger"></i>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="chart-judgescore"></canvas>
+                        </div>
+                        <div class="card-footer">
+                            <span class="desc">Điểm trung bình (thang điểm 1-5).</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Metrics Table -->
+                <div class="dashboard-table-card">
+                    <div class="card-header">
+                        <h3>Bảng So Sánh Chỉ Số Chi Tiết</h3>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Trạng Thái Dữ Liệu</th>
+                                    <th>Số Mẫu</th>
+                                    <th>Retrieval Hit Rate</th>
+                                    <th>Mean Token F1</th>
+                                    <th>Judge Accuracy</th>
+                                    <th>Mean Judge Score</th>
+                                </tr>
+                            </thead>
+                            <tbody id="metrics-table-body">
+                                <tr>
+                                    <td colspan="6" class="text-center">Đang tải dữ liệu...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Pipeline Flow -->
+            <section id="tab-flow" class="tab-content">
+                <div class="flow-layout">
+                    <!-- Sơ đồ pipeline dạng Node Link -->
+                    <div class="pipeline-diagram">
+                        <!-- Node 1: Ingest -->
+                        <div class="flow-node active" data-node="ingest">
+                            <div class="node-icon"><i class="fa-solid fa-download"></i></div>
+                            <div class="node-info">
+                                <h4>1. Raw Ingestion</h4>
+                                <p>Fetch Crossref API</p>
+                            </div>
+                        </div>
+                        <div class="flow-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+
+                        <!-- Node 2: Clean -->
+                        <div class="flow-node active" data-node="clean">
+                            <div class="node-icon"><i class="fa-solid fa-filter"></i></div>
+                            <div class="node-info">
+                                <h4>2. Data Cleaning</h4>
+                                <p>Normalize & Build DF</p>
+                            </div>
+                        </div>
+                        <div class="flow-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+
+                        <!-- Node 3: Index -->
+                        <div class="flow-node active" data-node="index">
+                            <div class="node-icon"><i class="fa-solid fa-database"></i></div>
+                            <div class="node-info">
+                                <h4>3. Vector Index</h4>
+                                <p>Sentence Embeddings & Chroma</p>
+                            </div>
+                        </div>
+                        <div class="flow-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+
+                        <!-- Node 4: Retrieve -->
+                        <div class="flow-node active" data-node="retrieve">
+                            <div class="node-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                            <div class="node-info">
+                                <h4>4. Context Retrieval</h4>
+                                <p>Similarity Search</p>
+                            </div>
+                        </div>
+                        <div class="flow-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+
+                        <!-- Node 5: LLM -->
+                        <div class="flow-node active" data-node="llm">
+                            <div class="node-icon"><i class="fa-solid fa-brain"></i></div>
+                            <div class="node-info">
+                                <h4>5. Response Generation</h4>
+                                <p>LLM Prompting & Response</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Code Preview Panel -->
+                    <div class="code-preview-card">
+                        <div class="card-header">
+                            <h3 id="code-title">Source Code: crossref.py</h3>
+                            <span class="file-path" id="code-file-path">src/ingestion/crossref.py</span>
+                        </div>
+                        <div class="card-body code-body">
+                            <pre><code id="code-display"># Đang tải mã nguồn...</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Observability -->
+            <section id="tab-observability" class="tab-content">
+                <div class="obs-grid">
+                    <!-- Freshness Card -->
+                    <div class="obs-card card-full">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-clock"></i> Freshness Report</h3>
+                        </div>
+                        <div class="obs-card-body grid-columns">
+                            <div class="freshness-stat">
+                                <span class="label">Trạng Thái Tổng Quát</span>
+                                <span class="value" id="freshness-status">-</span>
+                            </div>
+                            <div class="freshness-stat">
+                                <span class="label">Bài viết Mới Nhất</span>
+                                <span class="value" id="freshness-latest">-</span>
+                            </div>
+                            <div class="freshness-stat">
+                                <span class="label">Bài viết Cũ Nhất</span>
+                                <span class="value" id="freshness-oldest">-</span>
+                            </div>
+                            <div class="freshness-stat">
+                                <span class="label">Dòng bị Stale (>180 ngày)</span>
+                                <span class="value text-warning" id="freshness-stale-count">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Quality Checks (Corrupted vs Repaired) -->
+                    <div class="obs-card">
+                        <div class="card-header status-fail">
+                            <h3><i class="fa-solid fa-circle-xmark"></i> Corrupted Data Quality Check</h3>
+                        </div>
+                        <div class="obs-card-body">
+                            <ul class="check-list" id="corrupted-checks-list">
+                                <li>Đang tải...</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="obs-card">
+                        <div class="card-header status-pass">
+                            <h3><i class="fa-solid fa-circle-check"></i> Repaired Data Quality Check</h3>
+                        </div>
+                        <div class="obs-card-body">
+                            <ul class="check-list" id="repaired-checks-list">
+                                <li>Đang tải...</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Chat Sandbox -->
+            <section id="tab-chat" class="tab-content">
+                <div class="chat-container">
+                    <!-- Chat Control Panel -->
+                    <div class="chat-sidebar">
+                        <h3>Cấu Hình RAG Agent</h3>
+                        <div class="form-group">
+                            <label for="rag-mode-select">Chọn Cơ Sở Dữ Liệu</label>
+                            <select id="rag-mode-select">
+                                <option value="baseline">Baseline (Dữ liệu sạch)</option>
+                                <option value="corrupted" selected>Corrupted (Dữ liệu lỗi)</option>
+                                <option value="repaired">Repaired (Dữ liệu đã sửa)</option>
+                            </select>
+                        </div>
+                        <div class="mode-desc-box">
+                            <p id="mode-desc"><strong>Corrupted Mode</strong>: Dữ liệu bị giả lập lỗi (xóa abstract, tráo ngày tháng, add duplicate). Agent có thể trả lời sai hoặc không tìm thấy ngữ cảnh thích hợp.</p>
+                        </div>
+                    </div>
+
+                    <!-- Chat Screen -->
+                    <div class="chat-main">
+                        <div class="chat-history" id="chat-history-box">
+                            <div class="chat-bubble bot">
+                                Chào bạn! Tôi là RAG Agent của dự án. Hãy chọn trạng thái dữ liệu bên trái và đặt câu hỏi về các bài báo (ví dụ hỏi về tác giả, ngày đăng, hoặc tóm tắt của một bài viết cụ thể).
+                            </div>
+                        </div>
+                        
+                        <!-- Chat Input -->
+                        <div class="chat-input-area">
+                            <input type="text" id="chat-input" placeholder="Nhập câu hỏi của bạn tại đây...">
+                            <button id="chat-send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Retrieved Context Sidebar -->
+                    <div class="chat-context-panel">
+                        <h3>Contexts Được Trích Xuất</h3>
+                        <div class="contexts-list" id="contexts-list-box">
+                            <p class="text-secondary text-center">Chưa có dữ liệu truy vấn.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

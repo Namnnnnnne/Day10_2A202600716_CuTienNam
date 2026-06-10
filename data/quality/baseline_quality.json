@@ -1,0 +1,24 @@
+{
+  "report_name": "baseline_quality",
+  "timestamp": "2026-06-10T14:34:51.701076",
+  "passed_all": true,
+  "metrics": {
+    "total_rows": 23,
+    "paper_id_nulls": 0,
+    "paper_id_uniques": 23,
+    "title_nulls": 0,
+    "title_empty": 0,
+    "summary_nulls": 0,
+    "summary_too_short": 0,
+    "stale_rows": 0,
+    "duplicated_rows": 0
+  },
+  "checks": {
+    "row_count_ok": true,
+    "paper_id_ok": true,
+    "title_ok": true,
+    "summary_ok": true,
+    "freshness_ok": true,
+    "duplicate_ok": true
+  }
+}
